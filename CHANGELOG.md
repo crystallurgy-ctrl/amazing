@@ -1,0 +1,354 @@
+# Changelog
+
+## v1.2.2
+
+### Improvements
+- Rebuilt the pigment color mixing engine from scratch with Ink Studio's own spectral paint model across brushes, Natural Paint bristles, Smudge, Blur, Gradients, and the GPU compositor
+- Removed the old pigment lookup texture for faster startup, lower GPU memory usage, and consistent color mixing between CPU and GPU
+- Kept natural real-paint color mixing — blue and yellow blend into rich green, red and yellow make vibrant orange, red and blue mix into deep violet, and dark pigments lighten cleanly over white instead of turning dull gray
+- Improved blending and blurring across dark and high-contrast edges for smoother, more balanced transitions
+
+## v1.2.1
+
+### New
+- Added 36 new built-in artist brushes across every category
+- Added a new `Texture & FX` (`FX`) brush category with 10 illustration and environment brushes
+- Added an upgraded Time-lapse Studio with a live in-app preview player so you can watch your time-lapse at `15s`, `30s`, `60s`, `2m`, `Full`, or a custom length right inside the app before exporting
+- Added full playback controls to the time-lapse preview, including timeline scrubbing, frame-by-frame stepping, loop toggle, and `0.5×` / `1×` / `2×` playback speed
+- Added Full-Screen preview mode (`F` or double-click the preview) with auto-hiding controls and quick clip-length switching (`15s`, `30s`, `60s`, `2m`, `Full`)
+- Added a Capture Area selector so you can record `Artwork only` (clean upright canvas), `Canvas view` (your live pan, zoom, rotation, and flip), or `App window` (the entire Ink Studio window and panels), along with a Maximum capture size option (`720p`, `1080p`, `2K`, `4K`)
+- Added Watermark support for time-lapses
+- Added a local Library tab in Time-lapse Studio to browse, load/continue, or delete saved time-lapse recordings to free up disk space
+- Added support for importing Clip Studio Paint color sets (`.cls`) and PNG color palettes (`.png`) in the Color Sets panel (via the menu or drag-and-drop)
+- Renamed the `Sub View` panel to `References` and upgraded it with a PureRef-style Board mode so you can place, view, zoom, pan, rotate, and flip multiple reference images in one space
+- Added full individual card controls on the References board
+- Added 1-click Auto-Arrange layouts (`Pack Grid`, `Horizontal Strip`, and `Vertical Stack`) and direct clipboard pasting (`Ctrl+V` or the Paste button) in the References panel
+- Added an automatic Color Palette Extractor (`Key`) in the References panel that pulls the main colors from your active reference into clickable swatches, plus a live value percentage readout (`V%`) when sampling colors
+- Added Search & Filter in the Layers panel so you can quickly find layers
+- Added Layer Color Labels (8 colors plus None) assignable from the layer header or right-click menu
+- Added Solo / Isolate Layer: `Alt+Click` any layer's eye icon (or pick `Solo / Isolate Layer` from the right-click menu) to temporarily hide everything except that layer
+- Added a `Discard All Sessions` button to the crash recovery modal
+- Added interactive on-canvas cropping and resizing directly inside Resize Canvas (`Edit` -> `Resize Canvas...`) so you can drag corner and edge handles right on your artwork to crop in or expand outward
+- Added crop-tool controls on the canvas
+- Added a 1-click `Selection` button in Resize Canvas to snap the crop frame to your current selection
+
+### Improvements
+- Added full folder mask support so masked folders (including Pass-Through folders and Clip Studio Paint Frame Border Folders) properly clip all layers inside them across the canvas, Navigator preview, and exports
+- Imported `.clip` files now keep each layer's Monochrome / Grayscale expression settings, Black & White ink toggles, Layer Color tint, and Frame Border panel outlines
+- Built-in brush tips now load in small steps in the background so startup stays fast and smooth even with a much larger brush library
+- Time-lapse recordings are no longer stored inside `.ink` project files
+- Older `.ink` files that already contain embedded time-lapse frames are automatically moved to local storage when opened
+- Optimized time-lapse capture so recording stays out of the way while you draw, skips unchanged frames automatically, and runs smoothly even on large canvases
+- Improved time-lapse preview scrubbing and video export smoothness
+- Opening a `.ink` file now loads it directly in Ink Studio instead of opening a blank canvas
+- Opening a `.ink` file while Ink Studio is already running now opens it in the existing app window instead of launching a second window
+- Pressing `Ctrl+S` on a `.ink` file opened from your computer now saves directly back to that file without any problems
+- Made saving and resaving (`Ctrl+S`) `.ink` projects faster and safer, using atomic writes to prevent corrupted files
+- Save As and Export Image now pick the file location and format before processing, so canceling is instant and switching formats always exports in the selected type
+- Resaving the same project after restarting now updates its existing Recent Documents entry instead of creating duplicates
+- Reworked text rendering so letters use natural spacing and look crisp and authentic on the canvas, matching what you see while typing
+- Your latest text settings (font, size, color, spacing, alignment, style, and outline options) now save automatically and stay remembered across sessions
+- Clicking outside the text box or switching to another tool now automatically applies your text instead of losing it
+- Turned the Resize Canvas window into a non-blocking, draggable, collapsible floating panel
+- Manual crops and canvas expansions now also keep vector layers, text, speech balloons, and manga frames properly aligned
+
+### Bug Fixes
+- Fixed Clip Studio Paint (`.clip`) manga files created in real-world units (mm, cm, inches, pt, or Q) opening cropped to a tiny corner instead of their full page
+- Fixed black-only Monochrome and Grayscale ink layers in `.clip` files sometimes appearing invisible or pure white when opened
+- Fixed Paper and Solid Fill layers (including non-English Paper layers) in `.clip` files sometimes opening with missing or wrong colors
+- Fixed layer masks and manga frame masks in `.clip` files sometimes showing the whole page instead of hiding masked areas
+- Fixed 1-bit black-and-white manga `.psd` files opening tinted red instead of black and white
+- Fixed the page drop shadow appearing as four dark dots at the corners instead of a smooth shadow around the canvas
+- Fixed a ghosted duplicate of the canvas (with curved corner cutouts) appearing when opening files, resizing the viewport, or exporting large transparent images
+- Fixed the canvas border and drop shadow disappearing while panning, zooming, rotating, or with Layer Stack Caching turned off
+- Fixed artwork along the edges of large canvases slightly bleeding past the page border when zoomed out
+- Fixed some built-in brush stroke previews occasionally showing up blank in the Sub Tool list until you clicked or scrolled past them
+- Fixed filenames accumulating repeated extensions after multiple saves, exports, and restarts (e.g. `file_name.ink.ink.png.ink`)
+- Fixed `Ctrl+S` overwriting/renaming issues on reopened files and prevented overlapping saves when pressing `Ctrl+S` rapidly
+- Fixed new text accidentally switching to your current brush color (such as black) instead of keeping your saved text color
+- Fixed outlines overlapping neighboring letters when Text Outline is turned on
+- Fixed text shifting slightly in position or width when applying it to the canvas
+- Fixed double-vision ghosting behind the live preview when re-editing an existing text layer
+
+## v1.2.0
+
+### New
+- Added a floating Collaborative Room Overlay directly on the canvas with quick Participants and Chat tabs, plus a compact minimized bar with live unread message counts
+- Added built-in Room Text Chat so desktop users and browser guests can talk right inside the drawing room without switching to another app
+- Added Follow Camera in collaborative sessions
+- Added 1-click "Try Brush" buttons next to every participant so you can immediately grab and paint with another artist's brush (including its custom tips and paper textures) without changing your own saved brush presets
+- Added a 1-click "Share Brush" button to share your current brush into the room chat for everyone to try, plus a Save button to permanently add any grabbed brush to your Custom Brushes
+- Added a live, non-blocking Appearance Studio drawer (accessible from the top bar, `Window` -> `Appearance Studio`, or `Preferences` -> `Appearance`)
+- Added 6 curated studio themes with automatic readability/contrast protection: `Graphite Atelier`, `Obsidian OLED`, `Studio Neutral 18%` (mid-grey for unbiased color and value judgment), `Warm Paper Light`, `Daylight Crisp`, and `Sumi Sepia`
+- Added live surface controls for Brightness, Contrast & Seams, Surface Warmth (cool slate to neutral to warm paper), artist accent pigments (Neutral, Vermilion, Prussian, Matcha, Ochre, Plum, or custom hex), and an independent Canvas Surround (`Matte`) color (`Linked`, `Dark`, `Mid 18%`, `Light`, or custom)
+- Added deep UI geometry and style customization
+- Added Mix / Surprise, Undo, Reset, and hold-to-preview Compare Original controls inside Appearance Studio
+- Added `.inktheme` file import/export and 1-click Copy / Paste Theme Code for sharing custom themes
+- Added `Photoshop Studio` and `Clip Studio` workspace presets
+- Added unlimited Named Custom Workspaces (save, rename, delete) with `.inkworkspace` import/export
+- Added a 1-click Left-Handed Workspace Mirror
+- Added an optional single-row Contextual Tool Options Bar
+- Added customizable Status Bar modules so you can toggle everything
+- Added a customizable Focus Mode (`Tab`) with floating, draggable HUD widgets
+- Added Atelier HUD and Pure Canvas Focus Mode presets
+- Added 1-click Quick-Start Canvas presets on the Welcome Screen
+- Added a dedicated Color Sets panel with 4 starter artist palettes (you can enable it in `Window` -> `Color Sets`)
+- Added full Color Set management: create, rename, duplicate, and delete sets, add your current color
+- Added a dedicated Color History panel that automatically saves up to 96 recently picked, sampled, and painted colors across sessions
+- Added a standalone Color Sliders panel that can be docked, tabbed, or floated anywhere
+- Added a "Show Sliders Below Wheel" toggle in the Color panel
+- Added a compact recent-color strip and dropdown history button
+- Added side-by-side split palettes so you can place 2, 3, or more panels next to each other at equal height inside any dock column, with draggable dividers to adjust each panel's width
+- Added drag-and-drop split previews (left, right, top, bottom, or center to group as tabs) along with right-click and `...` menu options to split panels side-by-side or send them to the bottom dock
+- Added a Bottom Dock beneath the canvas so you can dock one or more panels side-by-side under your artwork
+- Added separate Palette Locks (`Lock Width`, `Lock Height`, `Lock Position` / `Move`, and one-click `Lock All`)
+- Added a Scrollbar Size option (`Slim`, `Standard`, `Pen Display`, and `Large`) in Appearance Studio
+- Added a live connection quality indicator in the Collaborative Room panel showing your current ping and connection details on hover
+- Added automatic background sync checks in collaborative sessions to quietly detect and fix any canvas mismatches between participants
+
+### Improvements
+- Bleed manga frames that extend past the edge of the page now clip cleanly at the paper border without leaking white fills or black frame lines into the background area
+- Tool cursors and brush outlines now stay visible and move smoothly when crossing outside the edges of the canvas
+- Added `Esc` support to cancel creating or dividing a manga frame mid-drag
+- Greatly improved drawing, panning, zooming, and rotating speed on large and high-resolution (600 DPI) manga canvases
+- Significantly reduced lag when drawing inside Frame Border Folders, multi-layer projects, screentone layers, and vector layers on big pages
+- Made pen and brush strokes feel smoother and more responsive (closer to Clip Studio Paint), with lower delay
+- Reduced brief stutters and end-of-stroke pauses when sketching quickly, undoing, or recording time-lapses on large canvases
+- Improved Windows drawing tablet responsiveness for steadier, lower-lag pen input
+- Navigator previews, Info panel updates, and background autosave checks no longer slow down your brush while you are actively drawing
+- Removed the pre-added brushes from the Quick Brush panel so it now starts empty for new users
+- Reworked the entire UI (panels, docks, floating windows, menus, overlays, and modals)
+- Replaced standard browser sliders and inputs with tactile Bar Scrubber controls (with a Classic Track option in Appearance Studio)
+- Improved the Sub Tool / Brush List with switchable Stroke Preview, Compact, and Grid view modes and cleaner category headers
+- Improved the Layers Panel with configurable thumbnail sizes (`Compact`, `Standard`, `Large`)
+- Refined the Welcome Screen
+- Refined Brush Studio
+- Added a compact `Home|Workspace` switcher and a Workspace Presets menu
+- Made all Natural Paint brushes much faster and smoother to draw with (and in the Brush Studio scratchpad)
+- Improved eyedropper color sampling so dragging across the canvas previews smoothly without flooding Color History
+- Separated panel scrollbars from dock and floating window resize edges so grabbing a scrollbar with a stylus no longer accidentally resizes the panel
+- Saved palette locks, side-by-side splits, and Bottom Dock layouts automatically in custom workspaces, Left-Handed Mode mirroring, and `.inkworkspace` exports
+- Greatly improved Collaborative Drawing performance when multiple artists draw at the same time
+- Dramatically reduced memory usage during collaborative sessions on large high-DPI canvases
+- Removed stutters and frame drops when joining large canvases or receiving big edits like fills, filters, and transforms
+- Made joining an active collaborative room feel much faster by loading visible layers and the center of the artwork first while hidden layers finish loading in the background
+- Significantly reduced network data usage while drawing together
+- Improved Worldwide Room Code (peer-to-peer) rooms so cursors and live camera following stay smooth even while large canvas edits or custom brushes are transferring
+- Brief connection drops in peer-to-peer and hosted rooms now catch up on missed changes
+- Improved stability on slower or mobile connections so temporary network hiccups no longer disconnect participants from the room
+- Made dragging layer opacity and property sliders smoother during collaborative sessions without flooding the connection
+- Joining a new artist to a room no longer forces everyone else to re-send their custom brushes, and newly joined artists receive shared brushes faster directly from the host
+
+### Bug Fixes
+- Fixed manga frame previews, selections, and other drag tools getting cut off or freezing flat at the canvas edge when dragging outside the page
+- Fixed strokes started outside the edge of the canvas failing to draw cleanly onto the page
+- Fixed accidental drags completely outside the canvas creating hidden empty frames or selections
+- Fixed 3D models slightly shifting or resizing when baking to a 2D layer (Bake, Stamp, or Line & Tone extraction), especially on large high-resolution canvases
+- Fixed the 3D stage appearing misaligned or offset from the canvas when using a custom Interface Size (anything other than 100%)
+- Fixed Line & Tone extraction producing slightly enlarged or shifted outlines when Manga Outline Preview is turned on
+- Fixed lag and stuttering while drawing with Heavy Body Acrylic and other Natural Paint brushes
+- Fixed accidental strokes painting on the canvas when dragging palette tabs, floating windows, resize borders, sliders, or scrollbars across the canvas with a pen tablet or pen display
+- Fixed large strokes briefly flickering or disappearing right when another artist finishes drawing them
+- Fixed Undo (`Ctrl+Z`) in collaborative rooms accidentally erasing another artist's newer strokes drawn in the same area
+- Fixed Redo (`Ctrl+Y`) not restoring undone strokes properly during collaborative sessions
+- Fixed newly added layers occasionally disappearing when two artists add and reorder layers at the same time
+- Fixed occasional missed or out-of-order brush strokes when multiple artists edit the same canvas simultaneously
+
+## v1.1.0
+
+### New
+- Added an Interface Size setting (60%–200%) in Preferences -> Appearance to make menus and panels smaller or larger
+- Added a Reset Zoom to 100% command (`Ctrl+1`) to quickly reset the canvas zoom back to 100%
+- Added basic 3D shapes in 3D mode: Cube, Sphere, Capsule, Cylinder, and Pyramid
+- Added drag-and-drop import for 3D models (`.glb`, `.gltf`, `.obj`) directly onto the canvas
+- Added a floating Quick-Access Brush Panel (`Shift+B`) that stays visible even when you hide all other panels (`Tab`), keeping your favorite brushes always within reach
+- Added one-click star buttons and drag-and-drop in the Brush list to add or remove any built-in or custom brush from the panel
+- Added built-in panel settings to switch between vertical and horizontal layouts, resize tiles, change opacity, reorder brushes, and lock the panel in place
+- Brush outlines now rotate smoothly as you move and draw with rake brushes and other rotating brushes (including Natural Paint, directional, pen tilt, and barrel twist brushes)
+- Added a "This brush rotates" checkbox in Brush Tip settings and Brush Studio so you can easily turn cursor rotation on or off for any brush
+- Added full rotation for Gradient Meshes. Rotate all mesh points at once using the on-canvas rotate handle (hold `Shift` to snap every 15°) or the Rotate slider and quick buttons (`-45°`, `+45°`, `+90°`, `0°`)
+- Added multi-point selection for Gradient Meshes
+- Added transparency support to Lasso Fill with an Opacity slider (`1%–100%`) and a Transparent (Erase) toggle
+- Added a live shape preview while drawing with Lasso Fill so you can see the shape, color, and opacity in real time (press `Esc` to cancel)
+- Added custom Sub Tool groups (like in Clip Studio Paint)
+- Added full drag-and-drop organizing across all Sub Tool groups
+- Added keyboard shortcuts to step through your tools: `,` and `.` for Previous / Next Sub Tool, `Shift+,` and `Shift+.` for Previous / Next Tool, and `Alt+,` and `Alt+.` for Previous / Next Sub Tool Group
+- Added direct keyboard shortcuts for individual brushes, custom sub tools, and custom Sub Tool groups
+- Added `Win` (Windows / OS) key support for custom hotkeys across the entire app
+- Added a dedicated Decoration tool group in the toolbar with 26 built-in Clip Studio Paint–style brushes
+- Added separate preset memory for Brush and Decoration, so switching between them always brings back your last-used brush in each group
+- Added full support for Decoration brushes in Quick Brushes, Quick Access, Brush Studio and `.inkb` export
+- Added QuickShape (off by default in Preferences -> Brush & Stylus)
+- Added Enclose and Fill under the Fill tool
+- Added Paint Unfilled Area under the Fill tool
+- Added Smart Line Fill controls (`Refer Source`, `Target Area`, `Brush Size`, `Close Gap` up to `40px`, `Area Scaling`, `Opacity`, `Tolerance`, and `Anti-Alias`) with live on-canvas previews, brush cursor sizing (`[` / `]` and `Ctrl+Alt+Drag`), Reference Folder support, and Transparent Ink erasing (`C`)
+- Added Puppet Warp (`Ctrl+Shift+T` or `Edit` -> `Puppet Warp`)
+- Added Cage Transform (`Edit` -> `Cage Transform` or via the transform bar)
+- Both Puppet Warp and Cage Transform work on single layers, active selections, and entire multi-layer folders in a single undoable step, and switch seamlessly with Free, Perspective, and Mesh modes
+- Added 1-Click Value Check (`Shift+Y`) to instantly switch the main canvas to live black-and-white tones so you can check light and dark contrast while painting
+- Added quick Value Check toggle buttons in the top bar, Navigator, Command Bar, Quick Access, and View menu, along with a clear `Value B/W` indicator badge when active
+- Added a live B/W preview mode right inside the Navigator panel
+- Added an interactive Color | B/W Split View in the Navigator (`Alt+Shift+Y`)
+
+### Improvements
+- Switching between Free, Perspective, and Mesh transform modes now keeps your current changes (moving, resizing, rotating, flipping, or warping), so you can continue editing seamlessly without starting over
+- Flip Horizontal and Flip Vertical buttons now also work in Perspective and Mesh transform modes
+- Time-lapse recordings are now saved directly inside `.ink` files and automatically resume right where you left off when you reopen your artwork
+- Paused time-lapses also keep all their saved frames inside `.ink` files so you can preview, export, or resume recording anytime
+- Turning time-lapse recording on, off, or clearing frames now marks the file as having unsaved changes so you won't accidentally lose them on exit
+- Time-lapse recordings are now preserved if the app crashes and you restore your session
+- Made the inside of regular Lasso selections completely transparent instead of tinted blue so your colors stay clear while drawing
+
+### Bug Fixes
+- Fixed Natural Paint brushes not drawing properly inside regular Lasso and other active selections
+
+## v1.0.4
+
+### New
+- Added custom in-app confirmation and alert dialogs (including a delete confirmation with brush preview for custom brushes), replacing all browser popups
+- Added a dedicated Filter settings dialog (`Gaussian Blur`, `Motion Blur`, `Unsharp Mask`, and `Film Grain`) with sliders and reset controls
+- Added detachable, free-floating windows for all studio panels with drag-and-drop docking, resizing, one-click Pin/Unpin, a panel menu, and automatic layout saving
+- Added Worldwide peer-to-peer collaborative rooms using short `INK-XXXX-XXXXXX` room codes (up to 8 guests) with auto-reconnect and optional custom server settings
+- Added Ribbon brush support for smooth, continuous decorative strokes
+- Added full Dual Brush support
+- Added two-color brush tip support using both primary and secondary colors
+- Added real-life pigment color mixing for brushes, Smudge, Blur, and Gradients — colors now blend naturally like real paint (blue + yellow makes vibrant green, red + yellow makes bright orange, and dark colors fade cleanly into light tones instead of turning gray)
+- Added a simple Regular / Pigment toggle and Pigment Strength slider for every brush so you can switch back to standard blending anytime
+- Added a new Blend section with 6 dedicated blending brushes
+- Added Rough Pen to the Pen section for organic, textured ink linework
+- Added Optical Blur and Blur Strength sliders in the Brush Inspector and Brush Studio for smoother blending
+
+### Improvements
+- Redesigned older dialogs and panels to match Ink Studio's dark theme with consistent buttons, layout, and `Esc` closing behavior
+- Made panel tab dragging smoother with clear drop previews and synced visibility when hiding/showing palettes (`Tab`)
+- Made Worldwide Room Code the default connection mode in Collaborative Drawing and improved reliability when syncing large canvases
+- Reworked `Chalk Painting` and `Blend Chalk Brush` from scratch with sharper tips, richer paper grain, and smoother blending
+- Greatly improved Clip Studio Paint (`.sut`) brush import with full-resolution tips and paper textures, better color jitter, blending, and accurate brush previews
+- Improved paper texture effects and brush color mixing to feel closer to Clip Studio Paint
+- Improved pen tablet responsiveness and stroke stabilization for lower lag, faster stroke response, and smoother line endings
+- Reworked G-Pen, Real G-Pen, and Textured Pen to better match the feel, tilt response, and edge texture of classic inking pens
+- Upgraded built-in brush tips to higher resolution so bristles and textures stay crisp at large sizes
+- Improved Brush Studio scratchpad and brush preview swatches so blending brushes and textured pens preview more accurately
+- Old built-in brush presets and Quick Access shortcuts now automatically update to the new brushes while keeping your Sketch and Natural Paint settings intact
+- Improved brush responsiveness and reduced lag across Blend, Natural Paint, and heavy oil brushes (especially Loaded Impasto Oil and Dry Bristle Rake), making blending much smoother on large canvases
+
+### Bug Fixes
+- Fixed strokes cutting off, ending short, or fading out early on Windows Ink tablets and tight curves
+- Fixed light stylus pressure turning into nearly invisible hairlines mid-stroke on `G-Pen` and `Real G-Pen`
+- Fixed heavy lag and end-of-stroke freezes when painting or blending with color-mixing brushes
+- Fixed brush strokes losing quality or blurring after using the Transform tool (`Ctrl+T`)
+- Fixed watercolor edges appearing too dark or disappearing on color-mixing brushes
+- Fixed some large imported `.sut` brushes getting the wrong size
+- Fixed semi-transparent strokes becoming overly dark when overlapping
+- Fixed Textured Pen not showing up when drawing over filled or opaque layers
+- Fixed subtle angle jitter looking inaccurate in brush list previews
+- Fixed pure blending brushes leaving foreground color on blank areas of the canvas
+- Fixed settings carrying over between brushes when switching presets
+- Fixed ghost strokes briefly reappearing on the canvas when drawing right after pressing `Ctrl+Z`
+
+## v1.0.3
+
+### New
+- Added a Performance tab in Preferences with Automatic Settings that detect system RAM, CPU cores, and GPU capabilities to auto-calibrate memory limits, VRAM cache size, and rendering backend on startup
+- Added Adobe-style Memory Usage (Max RAM) controls with percentage/MB allocation, ideal range indicator, live memory usage readout (Tile RAM, Undo cache, estimated VRAM), and one-click Free Memory cache purging
+- Added live Graphics & Rendering selection to switch between Auto (GPU), WebGL2 GPU, and Canvas 2D (CPU), choose High-Performance (Dedicated) vs. Power-Saving (Integrated) graphics cards, and view detected GPU adapters
+- Added quick optimization presets (Auto, Performance, Battery, CPU Safe) and a collapsible Advanced Settings drawer for GPU Tile Cache (VRAM), Viewport HiDPI scaling, zoom texture filtering, GPU Brush Acceleration, Baked Layer Stack Cache, 3D preview resolution/AA, CPU worker thread limits, Desktop Graphics API (ANGLE), and custom Scratch Disk directory & compression (`LZ4` / `Uncompressed`)
+- Added live render engine indicator and one-click memory purge button to the Info Panel
+- Added a Clip Studio-style Info palette tab with live cursor coordinates, color RGB/HSV readouts, canvas/memory stats, and a fully automatic artwork work-time counter
+- Added smart adaptive inactivity detection (action-gated start, dynamic 15s–60s cadence timeout, window blur/sleep guards) and persistent work-time saving across `.ink`, `.psd`/`.psb`, legacy `.sora`, and crash recovery sessions
+- Added a dedicated 3D Object & Camera Tool (`K`) with deterministic on-canvas behavior rules (Smart mode: drag model to transform, drag background to orbit, `Right-Drag`/`Wheel` to zoom, `Middle-Drag` to pan, `Alt+Drag` to orbit, `Shift` to snap 15° / 10%, `Space` to pan/zoom 2D canvas)
+- Added full on-canvas 3D Transform Gizmo support for Rotate, Move, and Scale (with Local/World axis space, uniform/non-uniform scale lock, and live numeric X/Y/Z Position, Rotation, and Scale editing)
+- Added Clip Studio Advanced 3D lighting controls inside the Tool Property Inspector: interactive 3D Key Light sphere with custom tint, independent Rim/Fill Light 2, Ambient color/fill, soft ground shadow catcher with adjustable strength
+- Added Undo (`Ctrl+Z`) and Redo (`Ctrl+Y` / `Ctrl+Shift+Z`) history for all 3D manipulations (model transforms, camera, lighting, shading, pose presets, and IK limb posing)
+- Added New Screentone Layer... to the Layer menu and Layers right-click context menu, along with Enable / Disable Screentone in the Layer menu
+- Added clear toast notifications when attempting to fill a locked, hidden, non-raster, or alpha-locked empty layer, or when clicking outside an active selection
+- Added Merge Folder to merge a folder and all of its nested layers into a single raster layer
+- Added Transform support (`Ctrl+T`) for selected folders, applying Free Transform, Perspective, and Mesh Warp to all unlocked layers within the folder in a single undoable step
+- Added Pigment Blending (Regular / Pigment) with adjustable Pigment Strength and a live interactive color-blend preview swatch across Brush Blending & Mixing, Retouch (Smudge & Blur), Gradient, and Brush Studio
+- Added physical spectral Kubelka-Munk pigment blending to the Retouch Smudge and Blur tools (including separable 7-band `K/S` spectral blur) and Gradient stop interpolation
+
+### Improvements
+- Extra fix for importing brushes in the `.sut` extension
+- Eliminated per-frame map allocations in the WebGL2 compositor hot render loop and immediately reclaim layer stack cache FBO VRAM when stack caching is disabled
+- Added configurable Rayon CPU worker thread limiting and custom scratch disk routing (including disk-backed undo cache) in the native Rust backend
+- Optimized the 3D Reference viewport by caching default shaded materials and pausing 3D rendering while the window/tab is hidden
+- Replaced the overlapping floating 3D inspector with a docked Tool Property Inspector (Edit, Light, View, and Pose / Add tabs) and a compact floating on-canvas 3D bar that collapses into a minimal Edit 3D (`K`) pill while drawing with 2D tools
+- Reworked Screentone behavior to match Clip Studio Paint: dedicated Screen Tone layers keep a flat editable Density (1%–100%), while enabling Screentone on existing layers now adapts halftone dot density dynamically to the layer's own brightness and alpha tones
+- Expanded Screentone dot shape options in the Layers sidebar and Simple Tone dialog to include `Circle`, `Euclidean`, `Line`, and `Diamond`, and synced dedicated tone layer state in collaborative mode
+- Upgraded 3D LT conversion to generate clean, non-destructive tone mask layers with mutually exclusive shadow bands aligned to a uniform 45° angle, accurate document DPI scaling, and crisp monochrome outlines by default
+- Upgraded the color mixing engine across CPU, WebGL (`WebGlBrushEngine`), and Natural Paint (`BristleRibbonEngine`) to a 7-band Spectral Kubelka-Munk + OKLab model (Blue + Yellow → vibrant Green, Green + Magenta → warm amber/coral, pure neutral Black + White, and exact self-mix invariance)
+- Synchronized `perceptualMixing` and `pigmentMixingStrength` consistently across Brush Inspector, Brush Studio, GPU brushes, and custom brush persistence
+
+### Bug Fixes
+- Fixed Undo History Limit setting (`maxHistorySteps`) not being applied in the drawing history manager (previously capped at 50 steps)
+- Fixed a three.js material allocation leak when switching back to Shaded mode in the 3D viewport
+- Fixed 3D gizmo hit-testing, raycasting, and drag directions breaking when the 2D canvas is zoomed, panned, rotated, or flipped horizontally/vertically
+- Fixed pointer and wheel conflicts between `OrbitControls`, `TransformControls`, and 2D canvas navigation
+- Fixed Reset Model overwriting imported model normalization scale and distorting model size
+- Fixed Smooth shading breaking `SkinnedMesh` mannequins and `LightSourceWidget` sphere direction mismatch / erased drop shadow
+- Fixed helper objects (grid, gizmo, shadow plane, IK spheres) interfering with Line & Tone extraction and ensured materials are always restored cleanly
+- Fixed Screentone angle resetting to 45° when set to 0° on the GPU compositor
+- Fixed layer diffing missing Screentone dot shape and density mode changes
+- Fixed double-screentoning, blurring, and overlapping 45°/60° moiré artifacts when extracting Line & Tone (LT) from 3D layers
+- Fixed gray anti-aliasing smudges, double edges, and white cutout halos around outlines in 3D LT conversion
+- Fixed applying Screentone or using the Fill tool inside Lasso and other selection tools failing to fill the selected area
+- Fixed `fillLayerSolidColor` failing
+- Fixed Screentone layers created while a Frame Border Folder is selected being placed outside the frame folder
+- Fixed `Ctrl+Z` after Screentone, Paste, or Move/Copy Selection to New Layer leaving empty ghost layers behind
+- Fixed `Ctrl+Z` / `Ctrl+Y` shortcuts being ignored whenever a `<select>` dropdown (such as Blend Mode or Tone Dot Shape) retained focus
+- Fixed Layer thumbnails and Navigator preview staying stale after undoing back to an empty layer due to leftover cached LOD mipmap tiles
+
+## v1.0.2
+
+### New
+- Added Auto-Reconnect, Roles, and Access Rights in the Collaborative Room
+- Implemented all 28 blend modes (17 existing + 11 missing: vivid-light, linear-light, pin-light, hard-mix, subtract, darker-color, lighter-color, hue, saturation, color, luminosity) with lossless PSD/PSB round-trip and deduplicated GLSL shaders
+- Added a Natural Paint Engine with a dedicated Natural Paint brush category
+- Added Cut (`Ctrl+X`), Copy (`Ctrl+C`), Paste (`Ctrl+V`), and Move to New Layer (`Ctrl+Shift+J`) for Lasso and all selection tools to extract selected regions from a single layer into a new layer
+- Added Delete Section and Delete Outside Section functions to the Lasso tool and all selection tools
+- Added an interactive 3D Sphere Color Picker inside the Color Panel (alongside Color Wheel and Color Sliders) with painterly shadow, base, and highlight lighting slots
+- Added Pin / Unpin support to detach the 3D Sphere Color Picker into a non-blocking, draggable, and resizable floating palette anywhere over the workspace
+- Added exit confirmation dialog when closing Ink Studio, with per-canvas save prompts for one or multiple unsaved documents
+- Added Gradient Tool (`Shift+G`) supporting Linear, Radial, and interactive bicubic Mesh Gradients with multi-stop RGBA editing, presets, repeat/reflect modes, blend modes, and 4x4 Bayer dithering
+- Added Retouch Tool (`S`) with Smudge (premultiplied pickup + Finger Painting), Blur, Dodge, Burn (Shadows/Midtones/Highlights + Protect Tones), and Clone Stamp (`Alt+Click` origin, aligned mode, active/all-visible sampling)
+- Added Bezier Pen Tool (`P`) with true cubic Bezier curves, interactive anchor/tangent handles, symmetry breaking (`Alt+Drag`), de Casteljau curve splitting, closed fills, and direct editing of `VectorStroke` Bezier paths
+
+### Improvements
+- Reworked a new canvas menu and made it more user-friendly
+- Third-Party optimization of engines
+- Removed duplicate formats and old branding (`.sora`)
+- Improved optimization and synchronization within collaborative drawing
+- Implemented full operation and layer-tree synchronization in collaborative mode
+- Refactored `server.rs` from a dumb relay into a single-lock linearized stateful room authority, with matching client wiring
+- Heavy parsing, pixel math, compression, and pen input now run in Rust over raw binary IPC
+- Fixed a quality issue that occurred when using Mesh Warp or Liquify
+- Merged duplicate floating selection toolbars into a single unified selection bar
+- Upgraded `VectorStroke` and `VectorKnot` to natively store, bound (analytical cubic extrema), render (`bezierCurveTo`), pinch, and serialize cubic Bezier handles alongside Catmull-Rom strokes
+
+### Bug Fixes
+- Fixed bug with hand cursor stays on while drawing
+
+## v1.0.1
+
+### New
+- Added Multi-layer Liquify
+- Added a geometric shapes tool
+- Added import/export brushes in the `.inkb` extension
+- Added straight ruler (with rotate + lock functions)
+- Added the drag and drop files function from File Explorer directly into the "Layers" section
+
+### Improvements
+- Adapted the entire 3D interface
+
+### Bug Fixes
+- Fixed a rendering bug that occurred when attempting to change a layer's name
+- Fixed 3D layer import crash
+- Fixed Sub Tool three-dot menu clipping
+- Fixed Eraser stylus tap tile shift / corruption
+- Fixed a rendering issue that occurred when attempting to use Transform tool
+- Fixed the issue with opening `.csp` files and splitting layers
+- Fixed an issue with artifacts when attempting to use Mesh Warp
+- Fixed most micro-freezes
+
+### Other
+- Removed the "Old Vintage" theme
